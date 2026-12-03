@@ -23,6 +23,7 @@ function addBookToLibrary(bookname, bookpages, bookauthor, readstatus) {
     newBook.id = crypto.randomUUID()
     myLibrary.push(newBook)
     let newRow = document.createElement("tr");
+    newRow.setAttribute("data-index-number", `${newBook.id}`)
     let title = document.createElement("td")
     title.innerText = `${newBook.title}`
     let author = document.createElement("td")
@@ -33,12 +34,20 @@ function addBookToLibrary(bookname, bookpages, bookauthor, readstatus) {
     status.innerText = `${newBook.status}`
     let identfication = document.createElement("td")
     identfication.innerText = `${newBook.id}`
+    let removeRow = document.createElement("td")
+    let remover = document.createElement("button")
+    remover.innerText = "Delete row from library"
+    removeRow.appendChild(remover)
+    remover.addEventListener("click", () => {
+        newRow.remove();
+    })
     table.appendChild(newRow)
     newRow.appendChild(title)
     newRow.appendChild(author)
     newRow.appendChild(pages)
     newRow.appendChild(status)
     newRow.appendChild(identfication)
+    newRow.appendChild(removeRow)
     // displayBooks(myLibrary)
   
 }
