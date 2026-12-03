@@ -1,4 +1,4 @@
-const myLibrary = [];
+let myLibrary = [];
 const table = document.querySelector("table");
 const userAdd = document.querySelector(".add-book")
 
@@ -40,6 +40,7 @@ function addBookToLibrary(bookname, bookpages, bookauthor, readstatus) {
     removeRow.appendChild(remover)
     remover.addEventListener("click", () => {
         newRow.remove();
+        myLibrary = myLibrary.filter((item) => item.id !== newBook.id)
     })
     table.appendChild(newRow)
     newRow.appendChild(title)
